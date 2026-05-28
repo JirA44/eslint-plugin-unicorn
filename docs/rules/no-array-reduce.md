@@ -21,14 +21,11 @@ This rule is not fixable.
 // ❌
 array.reduce(reducer);
 
-// ✅
-// eslint-disable-next-line unicorn/no-array-reduce
-array.reduce(reducer);
-```
-
-```js
 // ❌
 array.reduce(reducer, initialValue);
+
+// ❌
+[].reduce.call(array, reducer);
 
 // ✅
 let result = initialValue;
@@ -53,15 +50,6 @@ let result = initialValue;
 for (const element of array.toReversed()) { // Equivalent to .reduceRight()
 	result += element;
 }
-```
-
-```js
-// ❌
-[].reduce.call(array, reducer);
-
-// ✅
-// eslint-disable-next-line unicorn/no-array-reduce
-array.reduce(reducer);
 ```
 
 ```js
